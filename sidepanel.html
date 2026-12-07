@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- Side panel: the main screen of the extension, where you add your key, summarise a video and chat about it. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Summariser</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Top bar: logo, name, and the "clear chat" and "settings" buttons -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#e62e2e"/>
+          <path d="M9.75 7.75v8.5L16.5 12z" fill="#ffffff"/>
+        </svg>
+        <span class="brand-name">YouTube Summariser</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="clearBtn" class="icon-btn" type="button" title="Clear chat" aria-label="Clear chat" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button id="settingsBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Setup view: shown when no API key is saved yet -->
+    <div id="setupView" class="setup" hidden>
+      <section class="card">
+        <h1 class="card-title">Add your Gemini API key</h1>
+        <p class="hint">Your key is saved only in this browser.</p>
+        <a id="keysLink" class="link" href="#">Get a free key at Google AI Studio</a>
+        <input id="keyInput" class="input" type="password" placeholder="Paste your key (starts with AQ. or AIza)" autocomplete="off" spellcheck="false" aria-label="Gemini API key">
+        <p id="keyError" class="field-error" hidden>Please paste your API key first.</p>
+        <button id="saveKeyBtn" class="btn btn-primary btn-block" type="button">Save key</button>
+      </section>
+    </div>
+
+    <!-- Chat view: the video card, the messages and the message box -->
+    <div id="chatView" class="chat" hidden>
+      <section class="video-card">
+        <div class="video-info">
+          <p id="videoEyebrow" class="eyebrow">No video</p>
+          <p id="videoTitle" class="video-title">Open a YouTube video to begin</p>
+        </div>
+        <button id="summariseBtn" class="btn btn-primary btn-small" type="button" hidden>Summarise</button>
+      </section>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <form id="composer" class="composer">
+        <div class="composer-box">
+          <textarea id="questionInput" rows="1" placeholder="Summarise a video to start chatting" aria-label="Your question" disabled></textarea>
+          <button id="sendBtn" class="send-btn" type="submit" title="Send" aria-label="Send" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/>
+            </svg>
+          </button>
+        </div>
+        <p id="footer" class="footer">Gemini</p>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

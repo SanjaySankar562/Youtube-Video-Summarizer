@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- Settings page: lets you save or remove your Gemini API key and choose which Gemini model to use. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Summariser Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <h1>YouTube Summariser Settings</h1>
+
+    <form id="settingsForm">
+      <fieldset class="card">
+        <legend>Gemini</legend>
+
+        <div class="card-body">
+          <div class="field">
+            <label for="apiKey">API key</label>
+            <input id="apiKey" class="input" type="password" placeholder="Paste your key (starts with AQ. or AIza)" autocomplete="off" spellcheck="false">
+            <div class="key-row">
+              <p id="keyStatus" class="hint">No key saved yet.</p>
+              <button id="removeKey" class="btn btn-secondary btn-small" type="button" disabled>Remove key</button>
+            </div>
+            <a id="keysLink" class="link" href="#" target="_blank" rel="noopener">Get a free key at Google AI Studio</a>
+          </div>
+
+          <div class="field">
+            <label for="model">Model</label>
+            <input id="model" class="input" type="text" autocomplete="off" spellcheck="false">
+            <p class="hint">Leave the model name as it is unless you want to try a different Gemini model.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Save settings</button>
+        <p id="saveStatus" class="status" role="status"></p>
+      </div>
+    </form>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
